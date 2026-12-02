@@ -483,3 +483,11 @@ seções primárias comecem "em página ímpar (anverso)". O modelo segue a 5.2.
 
 O código do modelo pode ser distribuído e modificado sob a LaTeX Project
 Public License 1.3c ou posterior (texto completo em [`LICENSE`](LICENSE)).
+
+<br/>
+
+---
+
+> Universidade Federal de Uberlândia (UFU)  
+Faculdade de Engenharia Elétrica (FEELT)  
+(c) 2026 Grupo de Realidade Virtual e Aumentada (GRVA)

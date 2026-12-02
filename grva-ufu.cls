@@ -15,11 +15,13 @@
 %% Também: normas de apresentação tabular do IBGE, Manual do PPGEELT (2024)
 %% e regras de TCC da FEELT.
 %%
+%% Copyright (c) 2026 Grupo de Realidade Virtual e Aumentada - GRVA/UFU
+%%
 %% Este arquivo pode ser distribuído e/ou modificado sob os termos da
 %% LaTeX Project Public License, versão 1.3c ou posterior.
 %% ===========================================================================
 \NeedsTeXFormat{LaTeX2e}[2022/06/01]
-\ProvidesClass{grva-ufu}[2026/12/01 v1.0.0 Modelo GRVA/FEELT/UFU (TCC, dissertacao e tese)]
+\ProvidesClass{grva-ufu}[2026/12/02 v1.0.0 Modelo GRVA/FEELT/UFU (TCC, dissertacao e tese)]
 
 % ---------------------------------------------------------------------------
 % 1. OPÇÕES DA CLASSE
