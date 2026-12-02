@@ -1,0 +1,30 @@
+% ===========================================================================
+%  COMANDOS PRÓPRIOS
+%  Defina aqui atalhos usados no texto. Exemplos:
+% ===========================================================================
+
+% Conjuntos numéricos
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+
+% Vetores e matrizes em negrito
+\newcommand{\vetor}[1]{\mathbf{#1}}
+\newcommand{\matriz}[1]{\mathbf{#1}}
+
+% Termos estrangeiros em itálico (recomendação do PPGEELT)
+\newcommand{\estrangeiro}[1]{\textit{#1}}
+
+% Teoremas e definições (numerados por capítulo)
+\theoremstyle{definition}
+\newtheorem{definicao}{\ifidiomaingles Definition\else Definição\fi}[chapter]
+\theoremstyle{plain}
+\newtheorem{teorema}{\ifidiomaingles Theorem\else Teorema\fi}[chapter]
+
+% Nomes usados pelo \cref para os ambientes acima
+\ifidiomaingles
+  \crefname{definicao}{Definition}{Definitions}
+  \crefname{teorema}{Theorem}{Theorems}
+\else
+  \crefname{definicao}{Definição}{Definições}
+  \crefname{teorema}{Teorema}{Teoremas}
+\fi

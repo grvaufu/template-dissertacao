@@ -1,0 +1,122 @@
+% !TeX program = pdflatex
+% !TeX encoding = UTF-8
+% !BIB program = biber
+% ===========================================================================
+%  MODELO GRVA/FEELT/UFU -- TCC, DISSERTAÇÃO E TESE
+%  Arquivo principal. Escolha o tipo de trabalho, a etapa e o idioma nas
+%  opções da classe abaixo; capa, folha de rosto, folha de aprovação e demais
+%  elementos se ajustam automaticamente.
+% ===========================================================================
+
+% PDF/A-2b (exigido pelo Repositório Institucional da UFU). Deve ser a
+% PRIMEIRA linha ativa do arquivo. Comente-a apenas se algum pacote extra
+% for incompatível; a versão final deve ser gerada com ela ativa.
+\DocumentMetadata{pdfstandard=a-2b, lang=pt-BR}
+
+% ---------------------------------------------------------------------------
+% OPÇÕES DA CLASSE (altere ou descomente as que quiser usar)
+% ---------------------------------------------------------------------------
+\documentclass[
+  % --- Trabalho (obrigatórias) ---------------------------------------------
+  tipo=mestrado,       % tcc-eletrica | tcc-computacao | mestrado | doutorado
+  etapa=defesa,        % qualificacao | defesa | final
+                       %   qualificacao: só mestrado/doutorado (proposta + banca)
+                       %   defesa: folha de aprovação para assinaturas
+                       %   final: ficha catalográfica + ata (pasta documentos/)
+  idioma=pt,           % pt | en  (textos automáticos e ordem dos resumos)
+  % --- Estilo visual --------------------------------------------------------
+  % estilo=abnt,       % grva (padrão) | abnt = ABNT estrito: fonte Times,
+                       %   "1 INTRODUÇÃO", seções em caixa alta, só o número de
+                       %   página no cabeçalho, capa conforme a NBR 14724
+  % Ajustes finos (por padrão seguem o estilo escolhido acima):
+  % fonte=times,       % libertine | times
+  % titulos=abnt,      % capitulo ("Capítulo N" decorado) | abnt ("1 INTRODUÇÃO")
+  % cabecalho=numero,  % titulo ("Capítulo 3.  Título" em itálico + nº, com fio)
+                       %   | numero (só o nº da página)
+  % logos=nao,         % sim | nao  (padrão: sim no estilo grva, nao no abnt;
+                       %   os arquivos dos logos ficam em config/dados.tex)
+  % --- Impressão e formato --------------------------------------------------
+  % frenteverso,       % frente e verso: margens espelhadas e seções primárias
+                       %   em página ímpar (padrão: só anverso, ideal para PDF)
+  % formato=artigos,   % tradicional (padrão) | artigos = formato alternativo do
+                       %   PPGEELT: dissertação/tese por artigos (Portaria 37/2024)
+  % --- Recursos de apoio (ignorados na etapa final) -------------------------
+  % linhas,            % números de linha, para a banca indicar trechos
+  % marcadagua,        % marca d'água "versão para qualificação/para a banca"
+  % --- Outros ---------------------------------------------------------------
+  % referenciaresumo,  % referência do trabalho (NBR 6023) acima do resumo/abstract
+]{grva-ufu}
+% Dados do trabalho (título, autor, banca, datas, logos): config/dados.tex.
+% Todos os comandos do modelo estão descritos no README.md.
+
+% ---------------------------------------------------------------------------
+% Configurações do trabalho
+% ---------------------------------------------------------------------------
+\input{config/pacotes}        % pacotes extras
+\input{config/comandos}       % comandos próprios
+\input{config/dados}          % título, autor, orientação, banca, datas
+
+\addbibresource{referencias/referencias.bib}
+
+\input{pre-textuais/siglas}       % definição das siglas
+\input{pre-textuais/simbolos}     % definição dos símbolos
+\input{pos-textuais/glossario}    % definição dos termos do glossário
+
+% ===========================================================================
+\begin{document}
+% ===========================================================================
+
+% ---------------------------------------------------------------------------
+% ELEMENTOS PRÉ-TEXTUAIS
+% ---------------------------------------------------------------------------
+\imprimircapa
+\imprimirfolhaderosto           % na etapa final insere a ficha catalográfica
+%\input{pre-textuais/errata}    % errata (opcional; somente na versão final)
+\imprimirfolhadeaprovacao       % qualificação: banca | defesa: folha p/ assinaturas
+                                % final: ata assinada (documentos/ata-defesa.pdf)
+\input{pre-textuais/dedicatoria}     % opcional
+\input{pre-textuais/agradecimentos}  % opcional
+\input{pre-textuais/epigrafe}        % opcional
+\imprimirresumos{pre-textuais/resumo}{pre-textuais/abstract}
+\imprimirpublicacoes{referencias/publicacoes.bib}  % opcional
+\imprimirlistas      % figuras, quadros, algoritmos, códigos, tabelas, siglas e
+                     % símbolos -- apenas as listas que tiverem itens
+\imprimirsumario
+
+% ---------------------------------------------------------------------------
+% ELEMENTOS TEXTUAIS
+% ---------------------------------------------------------------------------
+\textual
+
+\ifformatoartigos
+  % Formato alternativo (Portaria PPGEELT nº 37/2024)
+  \input{capitulos/01-introducao}
+  \input{capitulos/02-fundamentacao}
+  \input{capitulos/artigos/03-discussao}
+  \input{capitulos/artigos/04-artigos}
+  \input{capitulos/05-conclusao}
+\else
+  % Formato tradicional
+  \input{capitulos/01-introducao}
+  \input{capitulos/02-fundamentacao}
+  \input{capitulos/03-materiais-e-metodos}
+  \input{capitulos/04-resultados-e-discussao}
+  \input{capitulos/05-conclusao}
+\fi
+
+% ---------------------------------------------------------------------------
+% ELEMENTOS PÓS-TEXTUAIS
+% ---------------------------------------------------------------------------
+\postextual
+\imprimirreferencias
+\imprimirglossario   % impresso somente se algum termo for usado
+
+\apendices
+\input{pos-textuais/apendice-a}
+
+\anexos
+\input{pos-textuais/anexo-a}
+
+\imprimirindice      % impresso somente se houver entradas \index{...}
+
+\end{document}

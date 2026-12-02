@@ -1,0 +1,62 @@
+% ===========================================================================
+% CAPÍTULO 2 -- FUNDAMENTAÇÃO TEÓRICA
+% ===========================================================================
+\chapter{Fundamentação Teórica}\label{cap:fundamentacao}
+
+Aqui se exemplificam citações conforme a ABNT NBR 10520:2023 e o uso de
+notas de rodapé\footnote{As notas de rodapé usam fonte menor, espaço simples
+e são separadas do texto por um filete de 5~cm.}, glossário e índice
+de assuntos.
+
+\section{Citações}\label{sec:citacoes}
+
+Pela NBR 10520:2023, o sobrenome do autor aparece em caixa alta e baixa nas
+chamadas, tanto entre parênteses \cite{silva2020livro} quanto na forma narrativa,
+como em \textcite{souza2021}. Instituições podem ser citadas pela sigla
+\cite{abnt2023}. Obras do mesmo autor e ano são diferenciadas por letras
+\cite{silva2020livro,silva2020artigo}. Artigos de publicação contínua, sem paginação,
+usam a e-localização \cite{ferreira2024}. Quando não há autoria, a chamada é feita pela
+primeira palavra do título \cite{anteprojeto2019}. Para citação de citação,
+use \verb|\apud|: \apud{oliveira1985}{souza2021}. Só a obra consultada
+(Souza e Lima) entra na lista de referências; a original, não.
+
+Citações diretas com mais de três linhas usam o ambiente \texttt{citacao}:
+recuo de 4~cm, fonte menor, espaço simples e sem aspas:
+
+\begin{citacao}
+A realidade virtual é uma interface avançada do usuário para acessar
+aplicações executadas no computador, propiciando a visualização, a
+movimentação e a interação do usuário, em tempo real, em ambientes
+tridimensionais gerados por computador \cite[p.~7]{lima1990}.
+\end{citacao}
+
+Citações diretas curtas ficam no texto, entre aspas: ``a interação ocorre em
+tempo real'' \cite[p.~8]{lima1990}.
+
+\section{Glossário e Índice de Assuntos}
+
+Termos técnicos podem ser definidos no glossário (arquivo
+\path{pos-textuais/glossario.tex}) e referenciados com \verb|\gls|, como
+\gls{imersao} e \gls{latencia}. Para incluir um termo no índice de
+assuntos\index{Índice de assuntos}, use:
+\begin{alineas}
+  \item entrada simples: \verb|\index{Termo}|\index{Presença};
+  \item subcabeçalho: \verb|\index{Termo!Subtermo}|\index{Realidade virtual!imersiva};
+  \item remissiva \emph{ver} (NBR 6034):
+    \verb+\index{RV|see{Realidade virtual}}+\index{RV|see{Realidade virtual}};
+  \item remissiva \emph{ver também}:
+    \verb+\index{Imersão|seealso{Presença}}+\index{Imersão}\index{Imersão|seealso{Presença}}.
+\end{alineas}
+Acentos e números são ordenados automaticamente (NBR 6033): ``Ângulo'' entra
+no A e ``Fase 2'' vem antes de ``Fase 10''. As remissivas saem sempre depois
+dos números de página, em qualquer ponto do texto em que forem escritas.
+O glossário e o índice só são impressos se forem usados.
+
+\section{Teoremas e Definições}
+
+\begin{definicao}[Sistema linear]\label{def:linear}
+Um sistema é linear se satisfaz os princípios da superposição e da
+homogeneidade.
+\end{definicao}
+
+A \cref{def:linear} é retomada nas conclusões (\cref{cap:conclusao}).

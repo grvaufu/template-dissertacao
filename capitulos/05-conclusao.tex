@@ -1,0 +1,147 @@
+% ===========================================================================
+% CAPÍTULO 5 -- CONCLUSÃO
+% Na qualificação, o capítulo vira "Conclusões Parciais e Próximas Etapas":
+% o que já foi feito, o que falta até a defesa e o cronograma.
+% \nometrabalho e \Nometrabalho escrevem "dissertação"/"tese" (ou
+% "dissertation"/"thesis" com idioma=en) conforme o tipo de trabalho.
+% ===========================================================================
+\ifetapaqualificacao
+\ifidiomaingles
+% ---------------------------------------------------------------------------
+% Versão para a qualificação, em inglês (apague a versão que não usar)
+% ---------------------------------------------------------------------------
+\chapter{Partial Conclusions and Next Steps}\label{cap:conclusao}
+
+This part summarizes the work done up to the qualifying exam and presents
+the plan to complete the \nometrabalho{} before the defense.
+
+\section{Partial Conclusions}
+
+Revisit the objectives presented in \cref{sec:objetivos} and indicate which
+of them have already been achieved, based on the preliminary results.
+Highlight what these results show about the feasibility of the proposal.
+
+\section{Steps to Complete the \Nometrabalho}\label{sec:etapas}
+
+Describe the activities still needed to complete the \nometrabalho{} and give
+each item a \verb|\label|, so that the schedule refers to it by its letter
+(updated automatically if the list changes). The remaining steps are:
+\begin{alineas}
+  \item complete the implementation of the proposed system, incorporating
+    the suggestions of the qualifying committee;\label{eta:implementacao}
+  \item carry out the final experiments with the group of participants
+    defined in the methodology;\label{eta:experimentos}
+  \item analyze the results statistically;\label{eta:analise}
+  \item submit the results to a journal in the field;\label{eta:artigo}
+  \item write the final version of the \nometrabalho{} and submit it to the
+    defense committee.\label{eta:redacao}
+\end{alineas}
+
+\section{Schedule}
+
+\Cref{qua:cronograma} distributes the steps of \cref{sec:etapas} up to the
+defense. The planned periods are marked with the \verb|\marca| command.
+
+\begin{quadro}[htb]
+  \ilustracao{%
+    \caption{Schedule of activities up to the defense}\label{qua:cronograma}%
+  }{%
+    \small
+    \begin{tabular}{|c|*{8}{>{\centering\arraybackslash}p{0.95cm}|}}
+      \hline
+      \multirow{2}{*}{\textbf{Step}}
+        & \multicolumn{6}{c|}{\textbf{2026}} & \multicolumn{2}{c|}{\textbf{2027}} \\
+      \cline{2-9}
+        & Jul. & Aug. & Sep. & Oct. & Nov. & Dec. & Jan. & Feb. \\ \hline
+      \ref{eta:implementacao} & \marca & \marca & \marca &        &        &        &        &        \\ \hline
+      \ref{eta:experimentos}  &        &        & \marca & \marca & \marca &        &        &        \\ \hline
+      \ref{eta:analise}       &        &        &        &        & \marca & \marca &        &        \\ \hline
+      \ref{eta:artigo}        &        &        &        &        &        & \marca & \marca &        \\ \hline
+      \ref{eta:redacao}       &        &        &        & \marca & \marca & \marca & \marca & \marca \\ \hline
+    \end{tabular}%
+  }{%
+    \fonteautor
+  }
+\end{quadro}
+
+\else
+% ---------------------------------------------------------------------------
+% Versão para a qualificação, em português
+% ---------------------------------------------------------------------------
+\chapter{Conclusões Parciais e Próximas Etapas}\label{cap:conclusao}
+
+Resume-se aqui o que foi realizado até o exame de qualificação e
+apresenta o plano para concluir a \nometrabalho{} até a defesa.
+
+\section{Conclusões Parciais}
+
+Retome os objetivos apresentados na \cref{sec:objetivos} e indique quais já
+foram atingidos, com base nos resultados preliminares. Destaque o que esses
+resultados mostram sobre a viabilidade da proposta.
+
+\section{Etapas para a Conclusão da \Nometrabalho}\label{sec:etapas}
+
+Descreva as atividades que faltam para concluir a \nometrabalho{} e dê um
+rótulo (\verb|\label|) a cada alínea, para que o cronograma se refira a elas
+pela letra (que se atualiza sozinha se a lista mudar). As etapas previstas
+são:
+\begin{alineas}
+  \item concluir a implementação do sistema proposto, incorporando as
+    sugestões da banca de qualificação;\label{eta:implementacao}
+  \item realizar os experimentos finais com o grupo de participantes
+    definido na metodologia;\label{eta:experimentos}
+  \item analisar estatisticamente os resultados obtidos;\label{eta:analise}
+  \item submeter os resultados a um periódico da área;\label{eta:artigo}
+  \item redigir a versão final da \nometrabalho{} e submetê-la à banca de
+    defesa.\label{eta:redacao}
+\end{alineas}
+
+\section{Cronograma}
+
+O \cref{qua:cronograma} distribui as etapas da \cref{sec:etapas} até a
+defesa. Os períodos previstos são marcados com o comando \verb|\marca|.
+
+\begin{quadro}[htb]
+  \ilustracao{%
+    \caption{Cronograma das atividades até a defesa}\label{qua:cronograma}%
+  }{%
+    \small
+    \begin{tabular}{|c|*{8}{>{\centering\arraybackslash}p{0.95cm}|}}
+      \hline
+      \multirow{2}{*}{\textbf{Etapa}}
+        & \multicolumn{6}{c|}{\textbf{2026}} & \multicolumn{2}{c|}{\textbf{2027}} \\
+      \cline{2-9}
+        & jul. & ago. & set. & out. & nov. & dez. & jan. & fev. \\ \hline
+      \ref{eta:implementacao} & \marca & \marca & \marca &        &        &        &        &        \\ \hline
+      \ref{eta:experimentos}  &        &        & \marca & \marca & \marca &        &        &        \\ \hline
+      \ref{eta:analise}       &        &        &        &        & \marca & \marca &        &        \\ \hline
+      \ref{eta:artigo}        &        &        &        &        &        & \marca & \marca &        \\ \hline
+      \ref{eta:redacao}       &        &        &        & \marca & \marca & \marca & \marca & \marca \\ \hline
+    \end{tabular}%
+  }{%
+    \fonteautor
+  }
+\end{quadro}
+\fi
+
+\else
+% ---------------------------------------------------------------------------
+% Versão para a defesa e versão final
+% ---------------------------------------------------------------------------
+\chapter{Conclusão}\label{cap:conclusao}
+
+Retome os objetivos apresentados na \cref{sec:objetivos} e mostre como foram
+alcançados, com base nos resultados obtidos.
+
+\section{Contribuições}
+
+Liste as principais contribuições do trabalho.
+
+\section{Trabalhos Futuros}
+
+Indique as possibilidades de continuidade da pesquisa.
+
+% Alternativa à página pré-textual "Publicações" (conformidade estrita):
+%\section{Publicações Decorrentes}
+%\listapublicacoes{referencias/publicacoes.bib}
+\fi

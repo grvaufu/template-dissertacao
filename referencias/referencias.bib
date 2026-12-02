@@ -1,0 +1,148 @@
+% ===========================================================================
+% REFERÊNCIAS -- base BibLaTeX (processada pelo biber, estilo abnt)
+%
+% Dicas:
+%  - Exporte as entradas do Zotero, Mendeley, Google Scholar ou IEEE Xplore
+%    no formato BibTeX/BibLaTeX e confira os campos.
+%  - DOI: informe no campo doi, com ou sem o prefixo https://doi.org/; a
+%    referência sai como "DOI: https://doi.org/..." (NBR 6023:2025). O
+%    Repositório da UFU exige DOI nas referências, quando existir.
+%  - Documentos on-line: use url e urldate (data de acesso, AAAA-MM-DD), que
+%    geram "Disponível em:" e "Acesso em:".
+%  - Artigo de periódico: informe location (local de publicação), que é
+%    elemento essencial (NBR 6023:2025, 7.7.5).
+%  - Artigos sem paginação (publicação contínua): use o campo eid para a
+%    e-localização (ex.: e15123) no lugar de pages.
+%  - Autor institucional: use chaves duplas e, se quiser citar pela sigla,
+%    o campo shortauthor.
+%  - Sobrenomes compostos ou com partícula: {Oliveira Neto}, Fulano;
+%    para "de Souza", use  author = {de Souza, Maria}.
+% ===========================================================================
+
+% Mesmo autor e mesmo ano: as letras (2020a, 2020b) são dadas automaticamente
+% pela ordem na lista de referências (aqui, o artigo vem antes do livro), e
+% não pela chave. Por isso, as chaves não usam letras.
+@book{silva2020livro,
+  author    = {Silva, João Carlos da},
+  title     = {Sistemas elétricos de potência},
+  subtitle  = {análise e projeto},
+  edition   = {2},
+  publisher = {Editora Exemplo},
+  location  = {São Paulo},
+  year      = {2020}
+}
+
+@article{silva2020artigo,
+  author  = {Silva, João Carlos da},
+  title   = {Estimação de estados em redes de distribuição},
+  journal = {Revista Brasileira de Engenharia Elétrica},
+  location= {São Paulo},
+  volume  = {35},
+  number  = {2},
+  pages   = {101--115},
+  year    = {2020},
+  doi     = {10.0000/rbee.2020.0102}
+}
+
+@article{souza2021,
+  author  = {Souza, Maria Aparecida and Lima, Pedro Henrique},
+  title   = {Realidade virtual aplicada à reabilitação motora},
+  journal = {Revista Brasileira de Engenharia Biomédica},
+  location= {Rio de Janeiro},
+  volume  = {37},
+  number  = {4},
+  pages   = {321--334},
+  year    = {2021},
+  doi     = {10.0000/rbeb.2021.0321}
+}
+
+% Trabalho em evento (NBR 6023:2025, 7.8.4.1): "In: EVENTO, número, ano, local.
+% Anais [...]. Local: editora, ano. p. x-y." -> number = numeração do evento,
+% eventyear/venue = ano e cidade de realização, booktitle = "Anais [...]".
+@inproceedings{costa2022,
+  author     = {Costa, Ana Beatriz and Ramos, Bruno and Dias, Caio},
+  title      = {Interação natural em ambientes de realidade aumentada},
+  booktitle  = {Anais [...]},
+  eventtitle = {Simpósio de Realidade Virtual e Aumentada},
+  number     = {24},
+  eventyear  = {2022},
+  venue      = {Natal},
+  publisher  = {SBC},
+  location   = {Porto Alegre},
+  pages      = {45--52},
+  year       = {2022},
+  doi        = {10.0000/svr.2022.045}
+}
+
+@article{alves2023,
+  author  = {Alves, André and Borges, Bruna and Castro, Carlos and Duarte, Daniela},
+  title   = {Deep learning for motion analysis using inertial sensors},
+  journal = {IEEE Access},
+  location= {Piscataway},
+  volume  = {11},
+  pages   = {12345--12360},
+  year    = {2023},
+  doi     = {10.1109/ACCESS.2023.0000000}
+}
+
+@article{ferreira2024,
+  author  = {Ferreira, Ana Paula and Lopes, Bruno},
+  title   = {Avaliação de interfaces imersivas em ambientes de treinamento},
+  journal = {Revista Brasileira de Computação Aplicada},
+  location= {Passo Fundo},
+  volume  = {16},
+  number  = {2},
+  eid     = {e15123},
+  year    = {2024},
+  doi     = {https://doi.org/10.0000/rbca.2024.15123},
+  url     = {https://www.example.org/rbca/article/view/15123},
+  urldate = {2026-03-10}
+}
+
+% Obra original citada só por \apud{oliveira1985}{souza2021}: não aparece na
+% lista de referências (NBR 10520:2023, 7.3), mas precisa estar no .bib.
+@book{oliveira1985,
+  author    = {Oliveira, Paulo Roberto},
+  title     = {Computação gráfica interativa},
+  publisher = {Editora Exemplo},
+  location  = {Rio de Janeiro},
+  year      = {1985}
+}
+
+@thesis{lima1990,
+  author      = {Lima, Roberto},
+  title       = {Interfaces avançadas para ambientes tridimensionais},
+  type        = {Tese (Doutorado em Engenharia Elétrica)},
+  institution = {Universidade Federal de Uberlândia},
+  location    = {Uberlândia},
+  year        = {1990}
+}
+
+@standard{abnt2023,
+  author      = {{Associação Brasileira de Normas Técnicas}},
+  shortauthor = {ABNT},
+  title       = {ABNT NBR 10520},
+  subtitle    = {informação e documentação: citações em documentos: apresentação},
+  location    = {Rio de Janeiro},
+  publisher   = {ABNT},
+  year        = {2023}
+}
+
+% Programa de computador (NBR 6023:2025, 7.20):
+% "AUTOR. Título. Versão x. Local, data. Disponível em: ... Acesso em: ..."
+@software{python2024,
+  author  = {{Python Software Foundation}},
+  title   = {Python},
+  version = {3.12},
+  location= {Wilmington},
+  year    = {2024},
+  url     = {https://www.python.org},
+  urldate = {2026-03-10}
+}
+
+@online{anteprojeto2019,
+  title   = {Anteprojeto de lei sobre eficiência energética em edificações},
+  year    = {2019},
+  url     = {https://www.example.org/anteprojeto},
+  urldate = {2026-01-10}
+}

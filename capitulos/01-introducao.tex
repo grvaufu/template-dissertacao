@@ -1,0 +1,70 @@
+% ===========================================================================
+% CAPÍTULO 1 -- INTRODUÇÃO
+% ===========================================================================
+\chapter{Introdução}\label{cap:introducao}
+
+% Epígrafe de capítulo: citação direta conforme a NBR 10520 (aspas e chamada
+% autor-data); a obra precisa estar nas referências.
+\epigrafecapitulo[p.~3]{A energia elétrica é a base invisível de quase
+  tudo o que fazemos.}{silva2020livro}
+
+Este texto de exemplo mostra a estrutura sugerida pelo \gls{PPGEELT} para a
+introdução: contextualização do problema, justificativa, objetivos, hipótese e
+organização do texto. O modelo foi preparado pelo \gls{GRVA} da \gls{FEELT}
+da \gls{UFU} e segue as normas da \gls{ABNT} vigentes. Observe que, na
+primeira ocorrência, cada sigla é escrita por extenso, seguida da sigla entre
+parênteses; nas ocorrências seguintes (\gls{UFU}, \gls{ABNT}), apenas a sigla
+aparece.
+
+\section{Contextualização e Motivação}\label{sec:motivacao}
+
+Sistemas de \gls{RV} e de \gls{RA} têm sido aplicados em áreas como saúde,
+educação e indústria \cite{souza2021,costa2022}. Citações com até três autores
+listam todos os sobrenomes \cite{costa2022}; com quatro ou mais, usa-se
+``et al.'' \cite{alves2023}. Na forma narrativa, escreva
+\textcite{souza2021} ou \textcite[p.~45]{silva2020livro}.
+
+\section{Objetivos}\label{sec:objetivos}
+
+Os objetivos dividem-se em geral e específicos. Toda seção deve ter um texto
+próprio, mesmo que curto, antes da primeira subseção (NBR 6024).
+
+\subsection{Objetivo Geral}
+
+Desenvolver \ldots{} (redija com verbo no infinitivo).
+
+\subsection{Objetivos Específicos}
+
+Os objetivos específicos podem ser apresentados em alíneas (ABNT NBR 6024),
+como a seguir:
+\begin{alineas}
+  \item levantar o estado da arte sobre o tema;
+  \item propor um método para \ldots;
+  \item avaliar experimentalmente o método proposto.
+\end{alineas}
+
+\section{Hipótese}
+
+Hipótese de pesquisa (opcional no formato do \gls{PPGEELT}).
+
+\section{Organização do Trabalho}
+
+% Dica: no início da frase, \Cref escreve "Capítulo 2" (estilo grva) ou
+% "Seção 2" (estilo abnt); no meio da frase, \cref escreve "capítulo 2" ou
+% "seção 2", em minúscula, como nos exemplos da NBR 6024:2012, 4.4.
+% "Capítulo" e "seção" têm gêneros diferentes: para o texto servir aos dois
+% estilos, comece a frase com \Cref ou use "(ver \cref{...})".
+\Cref{cap:fundamentacao} apresenta a fundamentação teórica.
+\ifformatoartigos
+\Cref{cap:discussao} discute de forma integrada os artigos, que são
+reproduzidos em seguida (ver \cref{cap:artigos}).
+\else
+\Cref{cap:metodos} descreve os materiais e métodos.
+\Cref{cap:resultados} apresenta e discute os resultados.
+\fi
+\ifetapaqualificacao
+\Cref{cap:conclusao} apresenta, por fim, as conclusões parciais, as etapas que
+faltam para concluir o trabalho e o cronograma até a defesa.
+\else
+\Cref{cap:conclusao} apresenta, por fim, as conclusões.
+\fi

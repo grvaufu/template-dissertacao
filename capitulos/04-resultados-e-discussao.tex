@@ -1,0 +1,80 @@
+% ===========================================================================
+% CAPÍTULO 4 -- RESULTADOS E DISCUSSÃO
+% ===========================================================================
+\chapter{Resultados e Discussão}\label{cap:resultados}
+
+A seguir, exemplificam-se figuras, subfiguras e tabelas no padrão da ABNT: a
+identificação (``Figura 4.1 --- Título'') vem acima e a fonte, abaixo, mesmo
+quando a ilustração foi elaborada pelo próprio autor.
+
+\section{Figuras}
+
+A \cref{fig:grafico} foi gerada com o pacote \texttt{pgfplots} (o código está
+em \texttt{figuras/fontes}). Com o comando \verb|\ilustracao|, o título, a
+fonte e as notas respeitam as margens da ilustração (NBR 14724:2024, 5.8).
+
+\begin{figure}[htb]
+  \ilustracao{%
+    \caption{Resposta do sistema a um sinal senoidal de \qty{60}{\hertz}}%
+    \label{fig:grafico}%
+  }{%
+    \includegraphics[width=0.85\textwidth]{figuras/grafico-exemplo.pdf}%
+  }{%
+    \fonteautor
+  }
+\end{figure}
+
+A \cref{fig:diagrama} ilustra o uso de subfiguras: a \cref{fig:diagrama-a}
+mostra o fluxo de processamento e a \cref{fig:diagrama-b}, o logotipo do
+\gls{GRVA}.
+
+\begin{figure}[htb]
+  \ilustracao{%
+    \caption{Exemplo de figura com subfiguras}\label{fig:diagrama}%
+  }{%
+    \begin{subfigure}[b]{0.62\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{figuras/diagrama-exemplo.pdf}
+      \caption{Fluxo de processamento}\label{fig:diagrama-a}
+    \end{subfigure}\hspace{0.04\textwidth}%
+    \begin{subfigure}[b]{0.32\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{figuras/logos/grva.png}
+      \caption{Logotipo}\label{fig:diagrama-b}
+    \end{subfigure}%
+  }{%
+    \fonte{\textcite{silva2020livro}.}
+  }
+\end{figure}
+
+\section{Tabelas}
+
+Tabelas seguem as normas de apresentação tabular do IBGE: sem bordas laterais
+e com fios apenas para separar o cabeçalho. O comando \verb|\IBGEtab| ajusta a
+legenda e a fonte à largura da tabela (\cref{tab:resultados}).
+
+\begin{table}[htb]
+  \IBGEtab{%
+    \caption{Desempenho dos métodos avaliados}\label{tab:resultados}
+  }{%
+    \begin{tabular}{lS[table-format=2.1]S[table-format=1.2]S[table-format=3.0]}
+      \toprule
+      {Método} & {Acurácia (\%)} & {Erro (\unit{\milli\metre})} & {Tempo (\unit{\milli\second})} \\
+      \midrule
+      Proposto   & 94.2 & 1.25 & 120 \\
+      Referência & 89.7 & 2.10 & 340 \\
+      Ingênuo    & 71.3 & 4.80 &  15 \\
+      \bottomrule
+    \end{tabular}%
+  }{%
+    \fonteautor
+    \nota{valores médios de cinco execuções.}
+  }
+\end{table}
+
+\section{Discussão}
+
+Os resultados da \cref{tab:resultados} indicam que \ldots{}
+\todo{Exemplo de pendência: some na versão final.} Trechos revisados podem
+ser destacados com \rev{o comando de revisão}, que também some na versão
+final.

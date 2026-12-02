@@ -1,0 +1,44 @@
+# Arquivos auxiliares do LaTeX
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.run.xml
+*.log
+*.toc
+*.lof
+*.lot
+*.loq
+*.loa
+*.lol
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.synctex(busy)
+*.idx
+*.ind
+*.ilg
+*.glo
+*.gls
+*.glg
+*.acn
+*.acr
+*.alg
+*.slo
+*.sls
+*.slg
+*.ist
+*.xmpi
+*.xmpdata
+*.nlo
+*.nls
+
+# PDF gerado
+main.pdf
+
+# Testes locais
+_teste-*
+
+# Estilo do índice gerado pela classe
+grva-indice.ist

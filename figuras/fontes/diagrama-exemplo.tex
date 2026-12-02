@@ -1,0 +1,24 @@
+% Fonte da figura figuras/diagrama-exemplo.pdf (compile separadamente com pdflatex).
+\documentclass[border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[lining]{libertine}
+\usepackage[libertine]{newtxmath}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
+\begin{document}
+\begin{tikzpicture}[
+    node distance=9mm,
+    bloco/.style={draw, rounded corners=2pt, fill=blue!6, minimum width=26mm,
+      minimum height=11mm, align=center},
+    seta/.style={-{Stealth[length=2.5mm]}, thick}]
+  \node[bloco] (aq) {Aquisição\\de dados};
+  \node[bloco, right=of aq] (pre) {Pré-\\processamento};
+  \node[bloco, right=of pre] (ext) {Extração de\\características};
+  \node[bloco, right=of ext] (cls) {Classificação};
+  \draw[seta] (aq) -- (pre);
+  \draw[seta] (pre) -- (ext);
+  \draw[seta] (ext) -- (cls);
+  \draw[seta, dashed] (cls.south) -- ++(0,-8mm) -| node[pos=0.25, below]
+    {\small realimentação} (aq.south);
+\end{tikzpicture}
+\end{document}

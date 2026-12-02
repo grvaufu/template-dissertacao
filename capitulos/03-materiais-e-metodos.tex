@@ -1,0 +1,88 @@
+% ===========================================================================
+% CAPÍTULO 3 -- MATERIAIS E MÉTODOS
+% ===========================================================================
+\chapter{Materiais e Métodos}\label{cap:metodos}
+
+A seguir, exemplificam-se equações, unidades, quadros, algoritmos e códigos.
+
+\section{Equações}\label{sec:equacoes}
+
+Equações são numeradas dentro de cada seção primária e referenciadas com
+\verb|\cref|. A
+tensão $\gls{v}$ é descrita pela \cref{eq:tensao}, em que $\gls{t}$ é o
+tempo, $\gls{f}$ é a frequência, $\gls{theta}$ é o ângulo de fase e
+$\gls{omega}$ é a frequência angular:
+\begin{equation}
+  v(t) = V_p \sin(\omega t + \theta), \qquad \omega = 2\pi f.
+  \label{eq:tensao}
+\end{equation}
+
+Sistemas de equações podem ser alinhados com o ambiente \texttt{align}, como
+nas \cref{eq:sistema1,eq:sistema2}:
+\begin{align}
+  \dot{\vetor{x}}(t) &= \matriz{A}\vetor{x}(t) + \matriz{B}\vetor{u}(t),
+  \label{eq:sistema1}\\
+  \vetor{y}(t) &= \matriz{C}\vetor{x}(t) + \matriz{D}\vetor{u}(t).
+  \label{eq:sistema2}
+\end{align}
+
+\section{Unidades}
+
+Use o pacote \texttt{siunitx} para números e unidades: o separador decimal
+segue o idioma do texto. Por exemplo, \qty{3.14}{\volt}, \qty{60}{\hertz},
+\qty{1.5e-3}{\second} e \qtyrange{10}{20}{\milli\metre}. Em português, a
+vírgula decimal também funciona diretamente no modo matemático: $3,14$.
+
+\section{Quadros}
+
+A ABNT distingue \emph{quadros} (conteúdo textual, com bordas) de
+\emph{tabelas} (dados numéricos, sem bordas laterais). O \cref{qua:requisitos}
+é um exemplo.
+
+\begin{quadro}[htb]
+  \ilustracao{%
+    \caption{Requisitos do sistema proposto}\label{qua:requisitos}%
+  }{%
+    \begin{tabular}{|p{3cm}|p{9cm}|}
+      \hline
+      \textbf{Requisito} & \textbf{Descrição} \\ \hline
+      Imersão & O usuário deve ser apresentado a um ambiente tridimensional. \\ \hline
+      Interação & O sistema deve responder aos movimentos em tempo real. \\ \hline
+      Registro & As sessões devem ser armazenadas para análise posterior. \\ \hline
+    \end{tabular}%
+  }{%
+    \fonteautor
+  }
+\end{quadro}
+
+\section{Algoritmos}
+
+O \cref{alg:media} apresenta um pseudocódigo escrito com
+\texttt{algpseudocode}.
+
+\begin{algorithm}[htb]
+  \caption{Média móvel de um sinal}\label{alg:media}
+  \begin{algorithmic}[1]
+    \Require sinal $x[n]$, janela $N$
+    \Ensure sinal filtrado $y[n]$
+    \For{$n \gets N$ \textbf{até} $\mathrm{comprimento}(x)$}
+      \State $y[n] \gets \frac{1}{N}\sum_{k=0}^{N-1} x[n-k]$
+    \EndFor
+    \State \Return $y$
+  \end{algorithmic}
+  \fonteautor
+\end{algorithm}
+
+\section{Códigos-Fonte}
+
+Códigos são inseridos com o ambiente \texttt{lstlisting}, como no
+\cref{cod:python}, escrito na linguagem Python \cite{python2024}.
+
+\begin{lstlisting}[language=Python, caption={Filtro de média móvel}, label={cod:python}]
+import numpy as np
+
+def media_movel(x, n=5):
+    """Filtra o sinal x com uma janela de n amostras."""
+    return np.convolve(x, np.ones(n) / n, mode="valid")
+\end{lstlisting}
+\fonteautor
