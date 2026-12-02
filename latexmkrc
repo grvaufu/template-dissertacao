@@ -13,8 +13,22 @@ use File::Spec;
 my $tem_upmendex = grep {
   -f File::Spec->catfile($_, 'upmendex') || -f File::Spec->catfile($_, 'upmendex.exe')
 } File::Spec->path();
-$makeindex = ($tem_upmendex ? 'upmendex' : 'makeindex')
-           . ' -s grva-indice.ist %O -o %D %S';
+my $grva_indexador = $tem_upmendex ? 'upmendex' : 'makeindex';
+# Trabalho sem nenhum \index{...}: o .idx fica vazio e o upmendex termina com
+# erro ("Nothing written"), o que fazia o latexmk parar antes do biber (PDF
+# com citações "??"). Nesse caso, grava um .ind vazio e segue; o índice não é
+# impresso (\imprimirindice só imprime se houver entradas).
+$makeindex = 'internal grva_makeindex %O -o %D %S';
+sub grva_makeindex {
+  my @args = map { my $a = $_; $a =~ s/^"(.*)"$/$1/; $a } @_;
+  my ($dest, $src) = @args[-2, -1];
+  if (-z $src) {
+    open(my $fh, '>', $dest) or return 1;
+    close($fh);
+    return 0;
+  }
+  return system($grva_indexador, '-s', 'grva-indice.ist', @args) == 0 ? 0 : 1;
+}
 
 # Arquivos extras removidos por "latexmk -c"
 $clean_ext .= ' bbl run.xml glo gls glg acn acr alg slo sls slg ist loq loa lol xmpi xmpdata';

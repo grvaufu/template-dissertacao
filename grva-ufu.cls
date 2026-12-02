@@ -21,7 +21,7 @@
 %% LaTeX Project Public License, versão 1.3c ou posterior.
 %% ===========================================================================
 \NeedsTeXFormat{LaTeX2e}[2022/06/01]
-\ProvidesClass{grva-ufu}[2026/12/02 v1.0.0 Modelo GRVA/FEELT/UFU (TCC, dissertacao e tese)]
+\ProvidesClass{grva-ufu}[2026/12/02 v1.1.0 Modelo GRVA/FEELT/UFU (TCC, dissertacao e tese)]
 
 % ---------------------------------------------------------------------------
 % 1. OPÇÕES DA CLASSE
@@ -174,17 +174,32 @@
 \else
   \PassOptionsToClass{sumario=tradicional}{abntex2}
 \fi
-% Babel antes da abnTeX2: define o idioma principal do documento.
+% Babel antes da abnTeX2: define o idioma principal do documento. O português
+% do Brasil entra como "brazilian": o babel recente (2026) avisa que o nome
+% "brazil" está obsoleto. A abnTeX2 ainda pede \RequirePackage[brazil]{babel};
+% para isso não virar um conflito de opções, "brazil" é acrescentado à lista
+% de opções já carregadas (sem ser processado de novo pelo babel).
 \ifgrva@en
-  \RequirePackage[brazil,english,main=english]{babel}
+  \RequirePackage[brazilian,english,main=english]{babel}
 \else
-  \RequirePackage[english,brazil,main=brazil]{babel}
+  \RequirePackage[english,brazilian,main=brazilian]{babel}
+\fi
+\expandafter\edef\csname opt@babel.sty\endcsname{%
+  \csname opt@babel.sty\endcsname,brazil}
+% A abnTeX2 grava seus nomes em português (Referências, Lista de
+% ilustrações, Índice...) em \captionsbrazil; se o babel não tiver definido
+% esse nome, eles são repassados a \captionsbrazilian depois da abnTeX2.
+\ifdefined\captionsbrazil
+  \let\grva@repassarlegendas\relax
+\else
+  \def\grva@repassarlegendas{\addto\captionsbrazilian{\captionsbrazil}}
 \fi
 % Notas de rodapé sem hiperlink: com \DocumentMetadata e LaTeX >= 2025-11, o
 % ajuste da memoir para o hyperref (memhfixc) cria links para destinos que o
 % kernel não gera mais (Hfootnote.N), deixando links quebrados no PDF.
 \PassOptionsToPackage{hyperfootnotes=false}{hyperref}
 \LoadClass[12pt,a4paper]{abntex2}
+\grva@repassarlegendas
 
 % ---------------------------------------------------------------------------
 % 4. FONTES
@@ -209,6 +224,11 @@
 % Apenas protrusão: a expansão de fontes falha (erro fatal) se algum pacote
 % recorrer a uma fonte em bitmap.
 \RequirePackage[protrusion=true,expansion=false]{microtype}
+% Folga de espaçamento para parágrafos que não se ajustam de outro modo (por
+% exemplo, com palavras compostas longas como "LLM-supported", que o TeX só
+% quebra no hífen): evita linhas que invadem a margem direita. Parágrafos que
+% já se ajustam bem não mudam.
+\setlength{\emergencystretch}{1.5em}
 \RequirePackage{textcase}
 
 % ---------------------------------------------------------------------------
@@ -475,23 +495,28 @@
       \fi\fi
   \fi}
 
-% Natureza do trabalho (folha de rosto e folha de aprovação)
+% Natureza do trabalho (folha de rosto e folha de aprovação). No texto em
+% inglês, os nomes próprios em português (programa, curso, unidade,
+% universidade) são marcados como português, para serem hifenizados pelas
+% regras do português ("Gradu-ação", e não "Grad-uação").
+\newcommand{\grva@nomept}[1]{\foreignlanguage{brazilian}{#1}}
 \newcommand{\grva@naturezaauto}{%
   \ifgrva@en
     \iftrabalhotcc
-      Bachelor's thesis presented to the \grva@cursograd\ of the \grva@unidade,
-      \grva@universidade, in partial fulfillment of the requirements for the
-      degree of \grva@grau.%
+      Bachelor's thesis presented to the \grva@nomept{\grva@cursograd} of the
+      \grva@nomept{\grva@unidade}, \grva@nomept{\grva@universidade}, in partial
+      fulfillment of the requirements for the degree of \grva@grau.%
     \else
       \ifetapaqualificacao
         \ifgrva@doutorado Thesis\else Dissertation\fi\ proposal submitted to the
-        Qualifying Examination of the \grva@programa\ of the \grva@unidade,
-        \grva@universidade, as part of the requirements for the degree of
-        \grva@grau.%
+        Qualifying Examination of the \grva@nomept{\grva@programa} of the
+        \grva@nomept{\grva@unidade}, \grva@nomept{\grva@universidade}, as part
+        of the requirements for the degree of \grva@grau.%
       \else
         \ifgrva@doutorado Thesis\else Dissertation\fi\ presented to the
-        \grva@programa\ of the \grva@unidade, \grva@universidade, in partial
-        fulfillment of the requirements for the degree of \grva@grau.%
+        \grva@nomept{\grva@programa} of the \grva@nomept{\grva@unidade},
+        \grva@nomept{\grva@universidade}, in partial fulfillment of the
+        requirements for the degree of \grva@grau.%
       \fi
     \fi
   \else
@@ -1127,6 +1152,9 @@
   \aliaspagestyle{cleared}{empty}%
   \nouppercaseheads
   \bookmarksetup{startatroot}%
+  % a primeira menção de cada sigla no texto volta a sair por extenso, mesmo
+  % que ela já tenha aparecido nos resumos (NBR 14724:2024, 5.6)
+  \glsresetall[\acronymtype]%
   \ifgrva@opt@linhas\linenumbers\fi
 }
 % Elementos pós-textuais
@@ -1307,10 +1335,26 @@
   \ifdefstring{\grva@orientadorgenero}{f}{\grva@s{orientadora}}{\grva@s{orientador}}}
 \newcommand{\grva@rotulocoorientador}{%
   \ifdefstring{\grva@coorientadorgenero}{f}{\grva@s{coorientadora}}{\grva@s{coorientador}}}
+% Na coluna estreita, "Pós-Graduação" deixava a primeira linha da natureza das
+% teses com vãos enormes ("Tese apresentada ao Programa de Pós-"): o TeX não
+% hifeniza a parte da palavra que vem depois de um hífen. Dentro do bloco, cada
+% hífen do nome do programa vira \babelhyphen{repeat}, que permite quebrar
+% também em "Gradu-ação" e, se a quebra cair no próprio hífen, o repete no
+% início da linha seguinte ("Pós- / -Graduação"), como manda o Acordo
+% Ortográfico de 1990 (Decreto 6.583/2008, Base XX, 6º).
+\ExplSyntaxOn
+\cs_new_protected:Npn \grva@hifenprograma
+  {
+    \tl_set_eq:NN \l_tmpa_tl \grva@programa
+    \tl_replace_all:Nnn \l_tmpa_tl { - } { \babelhyphen { repeat } }
+    \cs_set_eq:NN \grva@programa \l_tmpa_tl
+  }
+\ExplSyntaxOff
 \newcommand{\grva@blocojnatureza}[1]{% #1 = 1 mostra orientadores
   \par\noindent\hfill
   \begin{minipage}{0.5\textwidth}
     \SingleSpacing*\normalsize
+    \grva@hifenprograma % (só dentro do bloco: a capa usa o nome em caixa alta)
     \vskip\baselineskip % (uma linha em branco antes da natureza)
     \setlength{\parindent}{0pt}\setlength{\parskip}{0.6\baselineskip}%
     \grva@imprimirnatureza\par
@@ -1399,8 +1443,10 @@
 \newif\ifgrva@assinaturas
 \newif\ifgrva@colunaesquerda
 % Bloco de assinatura: linha, "nome -- papel" e instituição. Espaço livre
-% acima de cada linha, para a assinatura:
-\newlength{\grvaespacoassinatura}\setlength{\grvaespacoassinatura}{1.6cm}
+% acima de cada linha, para a assinatura. Os espaços da folha podem encolher
+% um pouco (parte "minus") quando título, orientação e banca são longos, para
+% que a folha caiba em uma página; se ela já cabe, nada muda.
+\newlength{\grvaespacoassinatura}\setlength{\grvaespacoassinatura}{1.6cm minus 0.4cm}
 \newcommand{\grva@blocoassinatura}[4]{% largura, papel, nome, instituição
   \parbox[t]{#1}{\centering\SingleSpacing*
     \rule{\linewidth}{0.4pt}\\
@@ -1433,20 +1479,20 @@
   \begin{center}
     \SingleSpacing*
     {\MakeTextUppercase{\grva@autor}\par}%
-    \vspace{1.2cm}%
+    \vspace{1.2cm minus 0.4cm}%
     {\bfseries\grva@titulocompletomaiusc\par}%
   \end{center}
-  \vspace{1cm}
+  \vspace{1cm minus 0.4cm}
   % com o orientador no bloco, como no modelo do Sisbi/UFU e do PPGEELT
   \grva@blocojnatureza{1}%
-  \vspace{1cm}
+  \vspace{1cm minus 0.4cm}
   \noindent\grva@s{dataaprovacao}:
   \ifetapafinal
     \ifdefempty{\grva@dataaprovacao}{\rule{5cm}{0.4pt}}{\grva@dataaprovacao}%
   \else
     \rule{5cm}{0.4pt}%
   \fi
-  \par\vspace{0.6cm}%
+  \par\vspace{0.6cm minus 0.2cm}%
   \noindent\textbf{\grva@s{bancaexaminadora}:}\par
   \grva@assinaturastrue
   \global\grva@colunaesquerdatrue
@@ -1505,6 +1551,8 @@
 \newcommand{\grva@inicioresumo}[2]{% #1 = idioma babel, #2 = título
   \pretextualchapter{#2}%
   \begin{otherlanguage*}{#1}%
+  % cada resumo é lido isoladamente: a primeira sigla sai por extenso
+  \glsresetall[\acronymtype]%
   \ifgrva@opt@referenciaresumo
     {\SingleSpacing*\noindent\grva@referenciatrabalho\par}%
     \vspace{\baselineskip}%
@@ -1514,7 +1562,7 @@
   }
 \newcommand{\grva@fimresumo}{\end{otherlanguage*}\cleardoublepage}
 
-\renewenvironment{resumo}{\grva@inicioresumo{brazil}{Resumo}}{\grva@fimresumo}
+\renewenvironment{resumo}{\grva@inicioresumo{brazilian}{Resumo}}{\grva@fimresumo}
 \renewenvironment{abstract}{\grva@inicioresumo{english}{Abstract}}{\grva@fimresumo}
 
 % Palavras-chave: separadas por ponto e vírgula; o ponto final é automático.
@@ -1654,7 +1702,7 @@
   \renewcommand{\errataname}{\grva@s{errata}}%
   \renewcommand{\folhaderostoname}{\grva@s{folhaderosto}}%
 }
-\addto\captionsbrazil{\grva@legendas}
+\addto\captionsbrazilian{\grva@legendas}
 \addto\captionsenglish{\grva@legendas}
 
 % Fonte da ilustração/tabela: \fonte{...} (abnTeX2) e atalho \fonteautor
@@ -1750,9 +1798,10 @@
 % "apud" em itálico, como nos exemplos da NBR 10520:2023. A chave é declarada
 % aqui porque o english-abnt.lbx herda as definições do usuário antes de
 % declará-la (\NewBibliographyString ignora chaves já existentes).
-% As definições em português valem para "brazilian" e para "brazil" (o nome
-% passado ao babel): o biblatex aplica as do idioma em uso, e o lbx
-% brazil-abnt redefine as cadeias herdadas de brazilian.
+% As definições em português valem para "brazilian" (o nome passado ao
+% babel) e para "brazil" (o nome antigo, ainda aceito em \foreignlanguage):
+% o biblatex aplica as do idioma em uso, e o lbx brazil-abnt redefine as
+% cadeias herdadas de brazilian.
 \NewBibliographyString{apud}
 \DefineBibliographyStrings{brazilian}{apud={\mkbibemph{apud}}}
 \DefineBibliographyStrings{brazil}{apud={\mkbibemph{apud}}}
@@ -1884,6 +1933,38 @@
   \map{%
     \step[fieldsource=doi,match=\regexp{\A\s*(?:https?://)?(?:dx\.)?doi\.org/},replace={}]%
     \step[fieldsource=doi,match=\regexp{\A\s*(?:doi|DOI):\s*},replace={}]}%
+  % Campos comuns em .bib exportados pelo Zotero e por bases on-line:
+  % - language: a NBR 6023 não traz o idioma entre os elementos ("en." saía
+  %   em toda entrada);
+  % - editor e publisher em @article: não são elementos do artigo (7.7.5); o
+  %   editor saía como "Edição:"/"Ed. by" e a editora no lugar do local;
+  % - month por extenso ou abreviado (jan, January, fev...): vira número, que
+  %   o biber espera (cada mês em texto gerava um aviso);
+  % - eventdate: só o ano de realização do evento (7.8.4.1); um intervalo de
+  %   datas saía quebrado ("10 Dec.-152024");
+  % - date de trabalho acadêmico: só o ano de depósito e da defesa (7.1.2,
+  %   EXEMPLO 1); uma data completa saía "15 mar. 2023".
+  \map{\step[fieldset=language,null]}%
+  \map{\pertype{article}\step[fieldset=editor,null]\step[fieldset=publisher,null]}%
+  \map{%
+    \step[fieldsource=month,match=\regexp{\A\s*(?i:jan)\D*\z},replace={1}]%
+    \step[fieldsource=month,match=\regexp{\A\s*(?i:feb|fev)\D*\z},replace={2}]%
+    \step[fieldsource=month,match=\regexp{\A\s*(?i:mar)\D*\z},replace={3}]%
+    \step[fieldsource=month,match=\regexp{\A\s*(?i:apr|abr)\D*\z},replace={4}]%
+    \step[fieldsource=month,match=\regexp{\A\s*(?i:may|mai)\D*\z},replace={5}]%
+    \step[fieldsource=month,match=\regexp{\A\s*(?i:jun)\D*\z},replace={6}]%
+    \step[fieldsource=month,match=\regexp{\A\s*(?i:jul)\D*\z},replace={7}]%
+    \step[fieldsource=month,match=\regexp{\A\s*(?i:aug|ago)\D*\z},replace={8}]%
+    \step[fieldsource=month,match=\regexp{\A\s*(?i:sep|set)\D*\z},replace={9}]%
+    \step[fieldsource=month,match=\regexp{\A\s*(?i:oct|out)\D*\z},replace={10}]%
+    \step[fieldsource=month,match=\regexp{\A\s*(?i:nov)\D*\z},replace={11}]%
+    \step[fieldsource=month,match=\regexp{\A\s*(?i:dec|dez)\D*\z},replace={12}]}%
+  \map{\pertype{inproceedings}\pertype{proceedings}\pertype{conference}%
+    \step[fieldsource=eventdate,match=\regexp{\A\s*(\d{4}).*\z},replace={$1}]}%
+  \map{\pertype{thesis}\pertype{phdthesis}\pertype{mastersthesis}%
+    \step[fieldsource=date,match=\regexp{\A\s*(\d{4}).*\z},replace={$1}]%
+    \step[fieldsource=eventdate,match=\regexp{\A\s*(\d{4}).*\z},replace={$1}]%
+    \step[fieldset=month,null]}%
   \map[overwrite=false]{\pertype{thesis}\pertype{phdthesis}\pertype{mastersthesis}%
     \step[fieldsource=year,final]\step[fieldset=eventyear,origfieldval]}%
   \map[overwrite=false]{\pertype{thesis}\pertype{phdthesis}\pertype{mastersthesis}%
@@ -1995,6 +2076,30 @@
 \xpatchbibmacro{booktitle}{\printfield[titlecase]{booktitle}}
   {\printfield[grvabooktitle]{booktitle}}{}
   {\ClassWarningNoLine{grva-ufu}{Nao foi possivel ajustar o booktitle}}
+% Anais publicados em série (CEUR Workshop Proceedings, Lecture Notes in
+% Computer Science...): em @inproceedings, number é a numeração do evento
+% ("24.", NBR 6023:2025, 7.8.4.1), e o volume, quando há série, é a numeração
+% da série, entre parênteses: "(CEUR Workshop Proceedings, v. 3456)" (8.10,
+% EXEMPLO 3). É assim que o Zotero exporta esses anais. Antes, o number saía
+% também dentro da série e o volume ficava fora dela.
+\AtEveryBibitem{%
+  \let\grva@volumeserie\relax
+  \ifboolexpr{test {\ifentrytype{inproceedings}}
+    and not test {\iffieldundef{series}}
+    and not test {\iffieldundef{volume}}}
+    {\savefield{volume}{\grva@volumeserie}\clearfield{volume}}{}}
+\renewbibmacro*{series+number}{%
+  \iffieldundef{series}{}{%
+    \printtext[parens]{%
+      \printfield{series}%
+      \setunit*{\addcomma\addspace}%
+      \ifentrytype{inproceedings}
+        {\ifx\grva@volumeserie\relax\else
+           \restorefield{volume}{\grva@volumeserie}%
+           \printfield{volume}%
+         \fi}
+        {\printfield[normalfont]{number}}%
+      \newunit}}}
 % NBR 6023:2025, 8.1.1.2 -- quatro ou mais autores: "convém indicar todos"
 % na lista de referências (nas chamadas, "et al.", NBR 10520:2023, 6.1.2)
 \ExecuteBibliographyOptions{maxbibnames=99,minbibnames=99}
@@ -2288,8 +2393,31 @@
 % 28. REFERÊNCIAS CRUZADAS (cleveref) E METADADOS DO PDF
 % ---------------------------------------------------------------------------
 \hypersetup{hidelinks,bookmarksnumbered=true,unicode=true}
-% idioma do PDF: no preâmbulo (no \begin{document} o hyperref já o fixou)
-\ifgrva@en\hypersetup{pdflang=en-US}\else\hypersetup{pdflang=pt-BR}\fi
+% Idioma do PDF (/Lang e metadados XMP), no preâmbulo (no \begin{document} o
+% hyperref já o fixou). Segue a opção idioma: pt-BR ou en-US. Um lang=... no
+% \DocumentMetadata só é usado se for uma variante do mesmo idioma (por
+% exemplo, lang=en-GB com idioma=en); se for de outro, a classe avisa e usa o
+% padrão do idioma.
+\def\grva@bcpprimario#1-#2\@nil{#1}
+\ifgrva@en
+  \def\grva@pdflang{en-US}\def\grva@bcpidioma{en}%
+\else
+  \def\grva@pdflang{pt-BR}\def\grva@bcpidioma{pt}%
+\fi
+\ifdefined\GetDocumentProperties
+  \edef\grva@langmeta{\GetDocumentProperties{document/lang}}%
+  \ifx\grva@langmeta\@empty\else
+    \edef\grva@tmp{\expandafter\grva@bcpprimario\grva@langmeta-\@nil}%
+    \lowercase\expandafter{\expandafter\def\expandafter\grva@tmp\expandafter{\grva@tmp}}%
+    \ifdefstrequal{\grva@tmp}{\grva@bcpidioma}%
+      {\let\grva@pdflang\grva@langmeta}%
+      {\ClassWarningNoLine{grva-ufu}{O lang=\grva@langmeta\space do
+         \string\DocumentMetadata\space nao corresponde a
+         idioma=\grva@bcpidioma; o PDF foi marcado como \grva@pdflang.
+         Apague o lang ou use uma variante do mesmo idioma}}%
+  \fi
+\fi
+\edef\grva@tmp{\noexpand\hypersetup{pdflang=\grva@pdflang}}\grva@tmp
 % Sumário e listas com hiperlinks (NBR 6027:2012, 5.7). Com \DocumentMetadata,
 % o LaTeX troca o \contentsline do hyperref por ganchos que só as entradas das
 % classes padrão chamam; as da memoir (capítulos, seções, figuras, tabelas...)
@@ -2385,5 +2513,25 @@
           inicio do main.tex}}%
     \fi
   \fi}
+
+% PDF/A-2 e PDF/A-3: o /CharSet das fontes Type 1 é opcional, mas, se
+% presente, tem de listar todos os glifos do programa da fonte (ISO 19005-2,
+% 6.2.11.4). Há validadores que recusam o /CharSet gerado pelo pdfTeX; sem ele
+% a regra não se aplica. A PDF/A-1 exige o /CharSet, que então é mantido.
+\ExplSyntaxOn
+\hook_gput_code:nnn { begindocument } { grva-ufu }
+  {
+    \bool_lazy_and:nnT
+      { \cs_if_exist_p:N \pdfmeta_standard_item:n }
+      { \cs_if_exist_p:N \tex_pdfomitcharset:D }
+      {
+        \str_if_eq:eeT { \pdfmeta_standard_item:n { type } } { A }
+          {
+            \int_compare:nNnT { 0 \pdfmeta_standard_item:n { level } } > { 1 }
+              { \tex_pdfomitcharset:D = 1 \scan_stop: }
+          }
+      }
+  }
+\ExplSyntaxOff
 
 \endinput

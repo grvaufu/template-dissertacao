@@ -64,6 +64,47 @@ defense. The planned periods are marked with the \verb|\marca| command.
   }
 \end{quadro}
 
+% Alternativa para mais de cerca de 10 meses, que não cabem numa só tabela:
+% um bloco por ano, um embaixo do outro. Para usá-la, apague o quadro acima
+% e tire o "%" do início das linhas abaixo. As linhas podem apontar para as
+% etapas (eta:...) ou para uma lista própria de atividades, também em
+% alíneas com \label.
+%\begin{quadro}[htb]
+%  \ilustracao{%
+%    \caption{Schedule of activities up to the defense}\label{qua:cronograma}%
+%  }{%
+%    \small
+%    \setlength{\tabcolsep}{3pt}%
+%    \vbox{%
+%      \hbox{\begin{tabular}{|c|*{6}{>{\centering\arraybackslash}p{0.85cm}|}}
+%        \hline
+%        \multirow{2}{*}{\textbf{Step}} & \multicolumn{6}{c|}{\textbf{2026}} \\
+%        \cline{2-7}
+%          & Jul. & Aug. & Sep. & Oct. & Nov. & Dec. \\ \hline
+%        \ref{eta:implementacao} & \marca & \marca & \marca & \marca & \marca & \marca \\ \hline
+%        \ref{eta:experimentos}  &        &        &        &        & \marca & \marca \\ \hline
+%        \ref{eta:analise}       &        &        &        &        &        &        \\ \hline
+%        \ref{eta:artigo}        &        &        &        &        &        &        \\ \hline
+%        \ref{eta:redacao}       &        &        &        &        &        &        \\ \hline
+%      \end{tabular}}%
+%      \vskip0.75\baselineskip
+%      \hbox{\begin{tabular}{|c|*{12}{>{\centering\arraybackslash}p{0.85cm}|}}
+%        \hline
+%        \multirow{2}{*}{\textbf{Step}} & \multicolumn{12}{c|}{\textbf{2027}} \\
+%        \cline{2-13}
+%          & Jan. & Feb. & Mar. & Apr. & May & Jun. & Jul. & Aug. & Sep. & Oct. & Nov. & Dec. \\ \hline
+%        \ref{eta:implementacao} &        &        &        &        &        &        &        &        &        &        &        &        \\ \hline
+%        \ref{eta:experimentos}  & \marca & \marca & \marca & \marca &        &        &        &        &        &        &        &        \\ \hline
+%        \ref{eta:analise}       &        &        & \marca & \marca & \marca & \marca &        &        &        &        &        &        \\ \hline
+%        \ref{eta:artigo}        &        &        &        &        &        & \marca & \marca & \marca & \marca &        &        &        \\ \hline
+%        \ref{eta:redacao}       &        &        &        &        &        &        & \marca & \marca & \marca & \marca & \marca & \marca \\ \hline
+%      \end{tabular}}%
+%    }%
+%  }{%
+%    \fonteautor
+%  }
+%\end{quadro}
+
 \else
 % ---------------------------------------------------------------------------
 % Versão para a qualificação, em português
@@ -122,6 +163,47 @@ defesa. Os períodos previstos são marcados com o comando \verb|\marca|.
     \fonteautor
   }
 \end{quadro}
+
+% Alternativa para mais de cerca de 10 meses, que não cabem numa só tabela:
+% um bloco por ano, um embaixo do outro. Para usá-la, apague o quadro acima
+% e tire o "%" do início das linhas abaixo. As linhas podem apontar para as
+% etapas (eta:...) ou para uma lista própria de atividades, também em
+% alíneas com \label.
+%\begin{quadro}[htb]
+%  \ilustracao{%
+%    \caption{Cronograma das atividades até a defesa}\label{qua:cronograma}%
+%  }{%
+%    \small
+%    \setlength{\tabcolsep}{3pt}%
+%    \vbox{%
+%      \hbox{\begin{tabular}{|c|*{6}{>{\centering\arraybackslash}p{0.85cm}|}}
+%        \hline
+%        \multirow{2}{*}{\textbf{Etapa}} & \multicolumn{6}{c|}{\textbf{2026}} \\
+%        \cline{2-7}
+%          & jul. & ago. & set. & out. & nov. & dez. \\ \hline
+%        \ref{eta:implementacao} & \marca & \marca & \marca & \marca & \marca & \marca \\ \hline
+%        \ref{eta:experimentos}  &        &        &        &        & \marca & \marca \\ \hline
+%        \ref{eta:analise}       &        &        &        &        &        &        \\ \hline
+%        \ref{eta:artigo}        &        &        &        &        &        &        \\ \hline
+%        \ref{eta:redacao}       &        &        &        &        &        &        \\ \hline
+%      \end{tabular}}%
+%      \vskip0.75\baselineskip
+%      \hbox{\begin{tabular}{|c|*{12}{>{\centering\arraybackslash}p{0.85cm}|}}
+%        \hline
+%        \multirow{2}{*}{\textbf{Etapa}} & \multicolumn{12}{c|}{\textbf{2027}} \\
+%        \cline{2-13}
+%          & jan. & fev. & mar. & abr. & maio & jun. & jul. & ago. & set. & out. & nov. & dez. \\ \hline
+%        \ref{eta:implementacao} &        &        &        &        &        &        &        &        &        &        &        &        \\ \hline
+%        \ref{eta:experimentos}  & \marca & \marca & \marca & \marca &        &        &        &        &        &        &        &        \\ \hline
+%        \ref{eta:analise}       &        &        & \marca & \marca & \marca & \marca &        &        &        &        &        &        \\ \hline
+%        \ref{eta:artigo}        &        &        &        &        &        & \marca & \marca & \marca & \marca &        &        &        \\ \hline
+%        \ref{eta:redacao}       &        &        &        &        &        &        & \marca & \marca & \marca & \marca & \marca & \marca \\ \hline
+%      \end{tabular}}%
+%    }%
+%  }{%
+%    \fonteautor
+%  }
+%\end{quadro}
 \fi
 
 \else

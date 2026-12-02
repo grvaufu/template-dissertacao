@@ -11,7 +11,10 @@
 % PDF/A-2b (exigido pelo Repositório Institucional da UFU). Deve ser a
 % PRIMEIRA linha ativa do arquivo. Comente-a apenas se algum pacote extra
 % for incompatível; a versão final deve ser gerada com ela ativa.
-\DocumentMetadata{pdfstandard=a-2b, lang=pt-BR}
+% O idioma do PDF segue a opção idioma abaixo (pt-BR ou en-US). Para outra
+% variante do mesmo idioma, acrescente lang, por exemplo:
+% \DocumentMetadata{pdfstandard=a-2b, lang=en-GB}
+\DocumentMetadata{pdfstandard=a-2b}
 
 % ---------------------------------------------------------------------------
 % OPÇÕES DA CLASSE (altere ou descomente as que quiser usar)
@@ -23,7 +26,8 @@
                        %   qualificacao: só mestrado/doutorado (proposta + banca)
                        %   defesa: folha de aprovação para assinaturas
                        %   final: ficha catalográfica + ata (pasta documentos/)
-  idioma=pt,           % pt | en  (textos automáticos e ordem dos resumos)
+  idioma=pt,           % pt | en  (textos automáticos, ordem dos resumos e
+                       %   idioma do PDF)
   % --- Estilo visual --------------------------------------------------------
   % estilo=abnt,       % grva (padrão) | abnt = ABNT estrito: fonte Times,
                        %   "1 INTRODUÇÃO", seções em caixa alta, só o número de
